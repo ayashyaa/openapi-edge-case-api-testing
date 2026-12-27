@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "PASS": 3,
+    "FAIL": 2,
+    "ERROR": 0
+  },
+  "results": [
+    {
+      "id": "valid",
+      "payload": {
+        "age": 41
+      },
+      "field": "age",
+      "constraint": null,
+      "expected_status": [
+        201
+      ],
+      "actual_status": 201,
+      "result": "PASS",
+      "reason": "Response matches expected contract"
+    },
+    {
+      "id": "boundary_min",
+      "payload": {
+        "age": 18
+      },
+      "field": "age",
+      "constraint": null,
+      "expected_status": [
+        201
+      ],
+      "actual_status": 201,
+      "result": "PASS",
+      "reason": "Response matches expected contract"
+    },
+    {
+      "id": "boundary_max",
+      "payload": {
+        "age": 65
+      },
+      "field": "age",
+      "constraint": null,
+      "expected_status": [
+        201
+      ],
+      "actual_status": 201,
+      "result": "FAIL",
+      "reason": "'wrong-type' is not of type 'integer'"
+    },
+    {
+      "id": "invalid_min",
+      "payload": {
+        "age": 17
+      },
+      "field": "age",
+      "constraint": "minimum",
+      "expected_status": [
+        400,
+        422
+      ],
+      "actual_status": 201,
+      "result": "FAIL",
+      "reason": "Unexpected HTTP 201"
+    },
+    {
+      "id": "invalid_max",
+      "payload": {
+        "age": 66
+      },
+      "field": "age",
+      "constraint": "maximum",
+      "expected_status": [
+        400,
+        422
+      ],
+      "actual_status": 400,
+      "result": "PASS",
+      "reason": "Response matches expected contract"
+    }
+  ]
+}
