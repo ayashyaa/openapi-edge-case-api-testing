@@ -1,0 +1,6 @@
+valid: age=41 HTTP=201 PASS - Response matches expected contract
+boundary_min: age=18 HTTP=201 PASS - Response matches expected contract
+boundary_max: age=65 HTTP=201 PASS - Response matches expected contract
+invalid_min: age=17 HTTP=400 PASS - Response matches expected contract
+invalid_max: age=66 HTTP=400 PASS - Response matches expected contract
+{'PASS': 5, 'FAIL': 0, 'ERROR': 0}
