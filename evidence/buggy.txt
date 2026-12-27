@@ -1,0 +1,6 @@
+valid: age=41 HTTP=201 PASS - Response matches expected contract
+boundary_min: age=18 HTTP=201 PASS - Response matches expected contract
+boundary_max: age=65 HTTP=201 FAIL - 'wrong-type' is not of type 'integer'
+invalid_min: age=17 HTTP=201 FAIL - Unexpected HTTP 201
+invalid_max: age=66 HTTP=400 PASS - Response matches expected contract
+{'PASS': 3, 'FAIL': 2, 'ERROR': 0}
