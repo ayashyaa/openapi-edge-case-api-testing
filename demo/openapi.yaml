@@ -1,0 +1,27 @@
+openapi: 3.0.3
+info: {title: User API, version: '1.0'}
+paths:
+  /users:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [age]
+              properties:
+                age: {type: integer, minimum: 18, maximum: 65}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, age]
+                properties:
+                  id: {type: integer}
+                  age: {type: integer}
+        '400': {description: Invalid age}
+        '422': {description: Invalid input}
